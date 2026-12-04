@@ -1,0 +1,14 @@
+# Power BI
+*.pbix.bak
+~$*
+.pbi/cache.abf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

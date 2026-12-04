@@ -1,0 +1,113 @@
+// Calculated columns
+
+RFM[F_SCORE] =
+var percent_80 = PERCENTILE.EXC(RFM[F], 0.8)
+var percent_60 = PERCENTILE.EXC(RFM[F], 0.6)
+var percent_40 = PERCENTILE.EXC(RFM[F], 0.4)
+var percent_20 = PERCENTILE.EXC(RFM[F], 0.2)
+
+RETURN
+SWITCH(
+    TRUE()
+    ,RFM[F] >= percent_80, 5
+    ,RFM[F] >= percent_60, 4
+    ,RFM[F] >= percent_40, 3
+    ,RFM[F] >= percent_20, 2
+    ,1
+)
+
+RFM[M_SCORE] =
+var percent_80 = PERCENTILE.EXC(RFM[M], 0.8)
+var percent_60 = PERCENTILE.EXC(RFM[M], 0.6)
+var percent_40 = PERCENTILE.EXC(RFM[M], 0.4)
+var percent_20 = PERCENTILE.EXC(RFM[M], 0.2)
+
+RETURN
+SWITCH(
+    TRUE()
+    ,RFM[M] >= percent_80, 5
+    ,RFM[M] >= percent_60, 4
+    ,RFM[M] >= percent_40, 3
+    ,RFM[M] >= percent_20, 2
+    ,1
+)
+
+RFM[R_SCORE] =
+var percent_80 = PERCENTILE.EXC(RFM[R], 0.8)
+var percent_60 = PERCENTILE.EXC(RFM[R], 0.6)
+var percent_40 = PERCENTILE.EXC(RFM[R], 0.4)
+var percent_20 = PERCENTILE.EXC(RFM[R], 0.2)
+
+RETURN
+SWITCH(
+    TRUE()
+    ,RFM[R] >= percent_80, 1
+    ,RFM[R] >= percent_60, 2
+    ,RFM[R] >= percent_40, 3
+    ,RFM[R] >= percent_20, 4
+    ,5
+)
+
+RFM[RFM_SCORE] =
+100 * RFM[R_SCORE] + 10 * RFM[F_Score_Final] + 1* RFM[M_SCORE]
+
+fact_EcomSales[Country] =
+RELATED(dim_Region[Country])
+
+RFM[Segment] =
+RELATED(RFM_Segment[Segment])
+
+fact_EcomSales[Gender] =
+SWITCH(TRUE(),
+    RELATED(dim_Customer[Gender]) = "M", "Male",
+    RELATED(dim_Customer[Gender]) = "F", "Female",
+    RELATED(dim_Customer[Gender]) = "NA", "Unkown")
+
+dim_Customer[Age] =
+DATEDIFF(dim_Customer[BirthDate], NOW(), YEAR)
+
+dim_Customer[Age Group] =
+SWITCH(
+    TRUE(),
+    ISBLANK([Age]), "Unknown",
+    [Age] < 18, "Under 18",
+    [Age] <= 24, "18-24",
+    [Age] <= 34, "25-34",
+    [Age] <= 44, "35-44",
+    [Age] <= 54, "45-54",
+    [Age] <= 64, "55-64",
+    "65+"
+)
+
+fact_EcomSales[Customer Income] =
+RELATED(dim_Customer[AnnualIncome])
+
+dim_Customer[FullName] =
+[FirstName] & " " & [LastName]
+
+dim_Customer[Income Band] =
+SWITCH(
+    TRUE(),
+    ISBLANK([AnnualIncome]), "Unknown",
+    [AnnualIncome] < 30000, "<30K",
+    [AnnualIncome] < 60000, "30K-60K",
+    [AnnualIncome] < 90000, "60K-90K",
+    [AnnualIncome] < 120000, "90K-120K",
+    "120K+"
+)
+
+F_Table[F_Score] =
+VAR _percent =
+    PERCENTILEX.INC(F_Table, F_Table[F], 0.2)
+RETURN
+    SWITCH(
+        TRUE(),
+        F_Table[F] <= PERCENTILEX.INC(F_Table, F_Table[F], 0.2), 1,
+        F_Table[F] <= PERCENTILEX.INC(F_Table, F_Table[F], 0.4), 2,
+        F_Table[F] <= PERCENTILEX.INC(F_Table, F_Table[F], 0.6), 3,
+        F_Table[F] <= PERCENTILEX.INC(F_Table, F_Table[F], 0.8), 4,
+        5
+    )
+
+RFM[F_Score_Final] =
+RELATED(F_Table[F_Score])

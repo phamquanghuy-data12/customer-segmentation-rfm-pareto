@@ -1,0 +1,58 @@
+// Calculated tables
+
+RFM =
+SUMMARIZE(
+    fact_EcomSales, fact_EcomSales[CustomerID],
+    "R" , DATEDIFF(MAX(fact_EcomSales[OrderDate]),TODAY(),DAY),
+    "F", DISTINCTCOUNT(fact_EcomSales[OrderID]),
+    "M", SUM(fact_EcomSales[Sales]),
+    "Profit", SUM(fact_EcomSales[Profit])
+)
+
+bridge_Customer =
+DISTINCT(fact_EcomSales[CustomerID])
+
+dim_Date =
+ADDCOLUMNS(
+    CALENDAR(
+        MIN(fact_EcomSales[OrderDate]),
+        MAX(fact_EcomSales[OrderDate])
+    ),
+    "Year", YEAR([Date]),
+    "MonthNo", MONTH([Date]),
+    "Month", FORMAT([Date], "MMMM"),
+    "MonthShort", FORMAT([Date], "MMM"),
+    "YearMonth", FORMAT([Date], "YYYY-MM"),
+    "Quarter", "Q" & FORMAT([Date], "Q"),
+    "YearQuarter", FORMAT([Date], "YYYY") & "-Q" & FORMAT([Date], "Q"),
+    "Day", DAY([Date]),
+    "WeekdayNo", WEEKDAY([Date], 2),
+    "Weekday", FORMAT([Date], "dddd")
+)
+
+Select Dimension =
+{
+    ("Age Group", NAMEOF('dim_Customer'[Age Group]), 0),
+    ("Gender", NAMEOF('fact_EcomSales'[Gender]), 1),
+    ("Education Level", NAMEOF('dim_Customer'[EducationLevel]), 2),
+    ("Occupation", NAMEOF('dim_Customer'[Occupation]), 3),
+    ("Home Owner", NAMEOF('dim_Customer'[HomeOwner]), 4),
+    ("Income Band", NAMEOF('dim_Customer'[Income Band]), 5)
+}
+
+Select Measure =
+{
+    ("Total Customers", NAMEOF('_Measure'[Total Customers]), 0),
+    ("Total Profit", NAMEOF('_Measure'[Total Profit]), 1),
+    ("Total Quantity", NAMEOF('_Measure'[Total Quantity]), 2),
+    ("Total Sales", NAMEOF('_Measure'[Total Sales]), 3),
+    ("AOV", NAMEOF('_Measure'[AOV]), 4)
+}
+
+F_Table =
+DISTINCT(
+    SELECTCOLUMNS(
+        RFM,
+        "F", RFM[F]
+    )
+)
