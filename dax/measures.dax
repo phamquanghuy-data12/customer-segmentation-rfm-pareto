@@ -1,0 +1,317 @@
+// ============================================================
+// Customer Segmentation Analysis - DAX Measures
+// Extracted from Customer_Segmentation_Analysis.pbix
+// ============================================================
+
+// ---------- _Measures\Customers ----------
+
+RFM[Number of Customer] =
+DISTINCTCOUNT(RFM[CustomerID])
+
+_Measure[Total Customers] =
+DISTINCTCOUNT(fact_EcomSales[CustomerID])
+
+_Measure[No of Customers vs Last Month] =
+VAR _CM = [Total Customers]
+VAR _PM =
+    CALCULATE([Total Customers], DATEADD(dim_Date[Date], -1, MONTH))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, UNICHAR(9650) & " " & FORMAT(_perc, "0.0%"),
+        _perc < 0, UNICHAR(9660) & " " & FORMAT(_perc*-1, "0.0%"),
+        FORMAT(_perc, "0.0%")
+    )
+RETURN _format
+
+_Measure[No of Customers vs Last Year] =
+VAR _CM = [Total Customers]
+VAR _PM =
+    CALCULATE([Total Customers], DATEADD(dim_Date[Date], -1, YEAR))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, UNICHAR(9650) & " " & FORMAT(_perc, "0.0%"),
+        _perc < 0, UNICHAR(9660) & " " & FORMAT(_perc*-1, "0.0%"),
+        FORMAT(_perc, "0.0%")
+    )
+RETURN _format
+
+_Measure[CF Customer Last Month] =
+VAR _CM = [Total Customers]
+VAR _PM =
+    CALCULATE([Total Customers], DATEADD(dim_Date[Date], -1, MONTH))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, "Green",
+        _perc < 0, "Red",
+        "Grey"
+    )
+RETURN _format
+
+_Measure[CF Customer Last Year] =
+VAR _CM = [Total Customers]
+VAR _PM =
+    CALCULATE([Total Customers], DATEADD(dim_Date[Date], -1, YEAR))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, "Green",
+        _perc < 0, "Red",
+        "Grey"
+    )
+RETURN _format
+
+RFM[% Champions] =
+DIVIDE(
+    CALCULATE([Number of Customer], RFM[Segment] = "Champions"),
+    [Number of Customer]
+)
+
+// ---------- _Measures\Dynamic ----------
+
+Select Dimension[Selected Dimension Label] =
+MAX('Select Dimension'[Select Dimension])
+
+Select Dimension[Dynamic Title] =
+VAR Dim = MAX('Select Dimension'[Select Dimension])
+RETURN
+"Customer Distribution by " & Dim & " and Segment"
+
+Select Measure[Dynamic Title2] =
+VAR Dim = MAX('Select Measure'[Select Measure Order])
+VAR _label =
+        SWITCH(TRUE(),
+        Dim = 0, "Customer",
+        Dim = 1, "Profit",
+        Dim = 2, "Quantity",
+        Dim = 3, "Sales",
+        Dim = 4, "Average Order Value"
+        )
+RETURN
+ _label & " Distribution by Geography"
+
+Select Measure[Dynamic Title3] =
+VAR Dim = MAX('Select Measure'[Select Measure Order])
+VAR _label =
+        SWITCH(TRUE(),
+        Dim = 0, "Customer",
+        Dim = 1, "Profit",
+        Dim = 2, "Quantity",
+        Dim = 3, "Sales",
+        Dim = 4, "Average Order Value"
+        )
+RETURN
+ _label & " Distribution by Market & Segment - Detail Table"
+
+Select Measure[Dynamic Title4] =
+VAR Dim = MAX('Select Measure'[Select Measure Order])
+VAR _label =
+        SWITCH(TRUE(),
+        Dim = 0, "Total Customers",
+        Dim = 1, "Total Profit",
+        Dim = 2, "Total Quantity",
+        Dim = 3, "Total Sales",
+        Dim = 4, "Average Order Value"
+        )
+RETURN
+ _label & " Breakdown"
+
+Select Measure[Dynamic Title5] =
+VAR Dim = MAX('Select Measure'[Select Measure Order])
+VAR _label =
+        SWITCH(TRUE(),
+        Dim = 0, "Customer",
+        Dim = 1, "Profit",
+        Dim = 2, "Quantity",
+        Dim = 3, "Sales",
+        Dim = 4, "Average Order Value"
+        )
+RETURN
+ _label & " Distribution by Category, Subcategory, Product & Segment - Detail Table"
+
+// ---------- _Measures\Other ----------
+
+RFM[Pareto] =
+var sum_ = SUM(RFM[M])
+var cum_sum =
+    SUMX(FILTER(
+        SUMMARIZE(ALLSELECTED(RFM), RFM_Segment[Segment], "Amount", SUM(RFM[M])), [Amount] >= sum_),
+        [Amount])
+var total_sum = CALCULATE(SUM(RFM[M]), ALLSELECTED(RFM))
+return cum_sum/total_sum
+
+// ---------- _Measures\Profit ----------
+
+_Measure[Total Profit] =
+SUM(fact_EcomSales[Profit])
+
+_Measure[Profit vs Last Year] =
+VAR _CM = [Total Profit]
+VAR _PM =
+    CALCULATE([Total Profit], DATEADD(dim_Date[Date], -1, YEAR))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, UNICHAR(9650) & " " & FORMAT(_perc, "0.0%"),
+        _perc < 0, UNICHAR(9660) & " " & FORMAT(_perc*-1, "0.0%"),
+        FORMAT(_perc, "0.0%")
+    )
+RETURN _format
+
+_Measure[Profit vs Last Month] =
+VAR _CM = [Total Profit]
+VAR _PM =
+    CALCULATE([Total Profit], DATEADD(dim_Date[Date], -1, MONTH))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, UNICHAR(9650) & " " & FORMAT(_perc, "0.0%"),
+        _perc < 0, UNICHAR(9660) & " " & FORMAT(_perc*-1, "0.0%"),
+        FORMAT(_perc, "0.0%")
+    )
+RETURN _format
+
+_Measure[CF Profit Last Month] =
+VAR _CM = [Total Profit]
+VAR _PM =
+    CALCULATE([Total Profit], DATEADD(dim_Date[Date], -1, MONTH))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, "Green",
+        _perc < 0, "Red",
+        "Grey"
+    )
+RETURN _format
+
+_Measure[CF Profit Last Year] =
+VAR _CM = [Total Profit]
+VAR _PM =
+    CALCULATE([Total Profit], DATEADD(dim_Date[Date], -1, YEAR))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, "Green",
+        _perc < 0, "Red",
+        "Grey"
+    )
+RETURN _format
+
+// ---------- _Measures\Quantity ----------
+
+_Measure[Total Quantity] =
+SUM(fact_EcomSales[Quantity])
+
+_Measure[Quantity vs Last Month] =
+VAR _CM = [Total Quantity]
+VAR _PM =
+    CALCULATE([Total Quantity], DATEADD(dim_Date[Date], -1, MONTH))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, UNICHAR(9650) & " " & FORMAT(_perc, "0.0%"),
+        _perc < 0, UNICHAR(9660) & " " & FORMAT(_perc*-1, "0.0%"),
+        FORMAT(_perc, "0.0%")
+    )
+RETURN _format
+
+_Measure[Quantity vs Last Year] =
+VAR _CM = [Total Quantity]
+VAR _PM =
+    CALCULATE([Total Quantity], DATEADD(dim_Date[Date], -1, YEAR))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, UNICHAR(9650) & " " & FORMAT(_perc, "0.0%"),
+        _perc < 0, UNICHAR(9660) & " " & FORMAT(_perc*-1, "0.0%"),
+        FORMAT(_perc, "0.0%")
+    )
+RETURN _format
+
+_Measure[CF Quantity Last Year] =
+VAR _CM = [Total Quantity]
+VAR _PM =
+    CALCULATE([Total Quantity], DATEADD(dim_Date[Date], -1, YEAR))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, "Green",
+        _perc < 0, "Red",
+        "Grey"
+    )
+RETURN _format
+
+_Measure[CF Quantity Last Month] =
+VAR _CM = [Total Quantity]
+VAR _PM =
+    CALCULATE([Total Quantity], DATEADD(dim_Date[Date], -1, MONTH))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, "Green",
+        _perc < 0, "Red",
+        "Grey"
+    )
+RETURN _format
+
+_Measure[AOV] =
+DIVIDE([Total Sales], DISTINCTCOUNT(fact_EcomSales[OrderID]))
+
+// ---------- _Measures\Sales ----------
+
+_Measure[Total Sales] =
+SUM(fact_EcomSales[Sales])
+
+_Measure[Sales vs Last Month] =
+VAR _CM = [Total Sales]
+VAR _PM =
+    CALCULATE([Total Sales], DATEADD(dim_Date[Date], -1, MONTH))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, UNICHAR(9650) & " " & FORMAT(_perc, "0.0%"),
+        _perc < 0, UNICHAR(9660) & " " & FORMAT(_perc*-1, "0.0%"),
+        FORMAT(_perc, "0.0%")
+    )
+RETURN _format
+
+_Measure[Sales vs Last Year] =
+VAR _CM = [Total Sales]
+VAR _PM =
+    CALCULATE([Total Sales], DATEADD(dim_Date[Date], -1, YEAR))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, UNICHAR(9650) & " " & FORMAT(_perc, "0.0%"),
+        _perc < 0, UNICHAR(9660) & " " & FORMAT(_perc*-1, "0.0%"),
+        FORMAT(_perc, "0.0%")
+    )
+RETURN _format
+
+_Measure[CF Sales Last Month] =
+VAR _CM = [Total Sales]
+VAR _PM =
+    CALCULATE([Total Sales], DATEADD(dim_Date[Date], -1, MONTH))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, "Green",
+        _perc < 0, "Red",
+        "Grey"
+    )
+RETURN _format
+
+_Measure[CF Sales Last Year] =
+VAR _CM = [Total Sales]
+VAR _PM =
+    CALCULATE([Total Sales], DATEADD(dim_Date[Date], -1, YEAR))
+VAR _perc = DIVIDE(_CM - _PM, _PM)
+VAR _format =
+    SWITCH(TRUE(),
+        _perc > 0, "Green",
+        _perc < 0, "Red",
+        "Grey"
+    )
+RETURN _format
