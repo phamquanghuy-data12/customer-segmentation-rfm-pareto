@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" style="font-family:Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="900" height="420" fill="#0b1120"/>
+<text x="24" y="38" font-size="20" font-weight="700" fill="#e6edf7">Revenue grew 24% in 2023, profit fell 12%</text>
+<text x="24" y="64" font-size="13" fill="#94a3b8">Profit margin dropped from 18.0% to 12.8%; discounted order lines are net loss-making</text>
+<line x1="70" y1="360" x2="840" y2="360" stroke="#1e293b"/><text x="62" y="364" font-size="12" fill="#94a3b8" text-anchor="end">8%</text>
+<line x1="70" y1="323" x2="840" y2="323" stroke="#1e293b"/><text x="62" y="327" font-size="12" fill="#94a3b8" text-anchor="end">10%</text>
+<line x1="70" y1="286" x2="840" y2="286" stroke="#1e293b"/><text x="62" y="290" font-size="12" fill="#94a3b8" text-anchor="end">12%</text>
+<line x1="70" y1="249" x2="840" y2="249" stroke="#1e293b"/><text x="62" y="253" font-size="12" fill="#94a3b8" text-anchor="end">14%</text>
+<line x1="70" y1="211" x2="840" y2="211" stroke="#1e293b"/><text x="62" y="215" font-size="12" fill="#94a3b8" text-anchor="end">16%</text>
+<line x1="70" y1="174" x2="840" y2="174" stroke="#1e293b"/><text x="62" y="178" font-size="12" fill="#94a3b8" text-anchor="end">18%</text>
+<line x1="70" y1="137" x2="840" y2="137" stroke="#1e293b"/><text x="62" y="141" font-size="12" fill="#94a3b8" text-anchor="end">20%</text>
+<line x1="70" y1="100" x2="840" y2="100" stroke="#1e293b"/><text x="62" y="104" font-size="12" fill="#94a3b8" text-anchor="end">22%</text>
+<polyline fill="none" stroke="#338ced" stroke-width="3" points="110,174 340,166 570,174 800,271"/>
+<circle cx="110" cy="174" r="6" fill="#338ced" stroke="#0b1120" stroke-width="2"/>
+<text x="110" y="148" font-size="13" font-weight="700" fill="#e6edf7" text-anchor="middle">18.0%</text><text x="110" y="163" font-size="11" fill="#94a3b8" text-anchor="middle">Sales $1.15M</text>
+<text x="110" y="382" font-size="13" fill="#e6edf7" text-anchor="middle">2020</text>
+<circle cx="340" cy="166" r="6" fill="#338ced" stroke="#0b1120" stroke-width="2"/>
+<text x="340" y="140" font-size="13" font-weight="700" fill="#e6edf7" text-anchor="middle">18.5%</text><text x="340" y="155" font-size="11" fill="#94a3b8" text-anchor="middle">Sales $1.41M</text>
+<text x="340" y="382" font-size="13" fill="#e6edf7" text-anchor="middle">2021</text>
+<circle cx="570" cy="174" r="6" fill="#338ced" stroke="#0b1120" stroke-width="2"/>
+<text x="570" y="148" font-size="13" font-weight="700" fill="#e6edf7" text-anchor="middle">18.0%</text><text x="570" y="163" font-size="11" fill="#94a3b8" text-anchor="middle">Sales $1.77M</text>
+<text x="570" y="382" font-size="13" fill="#e6edf7" text-anchor="middle">2022</text>
+<circle cx="800" cy="271" r="6" fill="#338ced" stroke="#0b1120" stroke-width="2"/>
+<text x="800" y="295" font-size="13" font-weight="700" fill="#e6edf7" text-anchor="middle">12.8%</text><text x="800" y="310" font-size="11" fill="#94a3b8" text-anchor="middle">Sales $2.19M</text>
+<text x="800" y="382" font-size="13" fill="#e6edf7" text-anchor="middle">2023</text>
+</svg>
