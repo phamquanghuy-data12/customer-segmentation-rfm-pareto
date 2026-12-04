@@ -5,7 +5,7 @@
 **Who are our most valuable customers, who are we about to lose, and where should the next marketing dollar go?**
 
 [![Live Dashboard](https://img.shields.io/badge/▶_Live_Dashboard-Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://app.powerbi.com/view?r=eyJrIjoiNjc4MjU1MzEtNTk4Yy00OGQ5LWFiY2ItNmM2YmY2MzI2NWJiIiwidCI6IjM3MGZiM2I4LTMzMDYtNDg5MC05MDYzLWNjMDhiZTc4ODI1NyIsImMiOjEwfQ%3D%3D)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Website-22d3ee?style=for-the-badge&logo=githubpages&logoColor=white)](https://phamquanghuy-data12.github.io/projects/customer-segmentation.html)
+[![Data Portfolio](https://img.shields.io/badge/←_Data_Portfolio-0B1020?style=for-the-badge&logo=github&logoColor=F2C811)](https://github.com/phamquanghuy-data12/Data-Portfolio)
 
 ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)
 ![DAX](https://img.shields.io/badge/DAX-0078D4?style=flat-square)
@@ -248,7 +248,7 @@ customer-segmentation-rfm-pareto/
 <div align="center">
 
 **Pham Quang Huy** · Data Analyst  
-[Portfolio](https://phamquanghuy-data12.github.io) · [GitHub](https://github.com/phamquanghuy-data12)
+[Data Portfolio](https://github.com/phamquanghuy-data12/Data-Portfolio) · [GitHub](https://github.com/phamquanghuy-data12)
 
 ⭐ If you found this project useful, consider giving it a star!
 
